@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maple Leaf Salon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/img/icon.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="cr-body">
+    <header>
+      <div class="container">
+        <a href="/index.html"
+          ><img src="/img/logo.png" width="55" alt="Maple Leaf"
+        /></a>
+        <nav>
+          <ul class="menu">
+            <li class="transition"><a href="/index.html">Trang chủ</a></li>
+            <li class="transition"><a href="./service.html">Dịch Vụ</a></li>
+            <li class="transition"><a href="./career.html">Tuyển Dụng</a></li>
+            <li class="transition">
+              <a href="./collection.html">Bộ sưu tập</a>
+            </li>
+            <li class="transition booking_menu">
+              <a href="./booking.html">Đặt lịch</a>
+            </li>
+            <li class="transition login-menu">
+              <a href="./login.html">Đăng nhập</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cr-main">
+      <div class="cr-form-wrap">
+        <h1>Đặt lịch ngay</h1>
+        <p class="cr-intro">
+          Hãy chọn dịch vụ và khung giờ phù hợp, chúng tôi sẽ liên hệ xác nhận
+          lịch hẹn và tư vấn những kiểu tóc hot nhất hiện nay cho bạn.
+        </p>
+
+        <form class="cr-form" id="bookingForm" novalidate>
+          <h2>Thông tin liên hệ</h2>
+          <div class="cr-field">
+            <label for="bName">Họ và tên *</label>
+            <input
+              id="bName"
+              type="text"
+              placeholder="Nhập họ và tên"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="cr-row">
+            <div class="cr-field">
+              <label for="bPhone">Số điện thoại *</label>
+              <input
+                id="bPhone"
+                type="tel"
+                placeholder="0901 234 567"
+                autocomplete="tel"
+                required
+              />
+            </div>
+            <div class="cr-field">
+              <label for="bEmail">Email (không bắt buộc)</label>
+              <input
+                id="bEmail"
+                type="email"
+                placeholder="your@email.com"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <h2>Dịch vụ</h2>
+          <fieldset class="cr-group">
+            <legend>Chọn dịch vụ *</legend>
+            <div class="bk-chips" id="services">
+              <p class="bk-empty">Đang tải dịch vụ...</p>
+            </div>
+          </fieldset>
+
+          <h2>Thời gian</h2>
+          <div class="cr-field">
+            <label for="bDate">Ngày hẹn *</label>
+            <input id="bDate" type="date" required />
+          </div>
+          <fieldset class="cr-group">
+            <legend>
+              Giờ hẹn *
+              <span class="bk-hint">(salon mở cửa 10:00 - 18:00)</span>
+            </legend>
+            <div class="bk-chips bk-slots" id="slots"></div>
+          </fieldset>
+
+          <div class="cr-field">
+            <label for="bNote">Ghi chú</label>
+            <textarea
+              id="bNote"
+              rows="3"
+              placeholder="Kiểu tóc mong muốn, tình trạng tóc hiện tại..."
+            ></textarea>
+          </div>
+
+          <p class="bk-summary" id="summary"></p>
+          <p class="cr-error" id="bError" role="alert"></p>
+          <button type="submit" class="cr-submit">Xác nhận đặt lịch</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
+        <h2 class="footer-brand">Maple Leaf</h2>
+        <span class="footer-sub">— Salon —</span>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Trang Chủ</a></li>
+            <li><a href="/Html/service.html">Dịch Vụ</a></li>
+            <li><a href="/Html/career.html">Tuyển Dụng</a></li>
+            <li><a href="/Html/collection.html">Bộ Sưu Tập</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span
+                >VIETNAM NATIONAL UNIVERSITY OF AGRICULTURE<br />Giảng Đường
+                Nguyễn Đăng</span
+              >
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+84123456789">+84 123 456 789</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <a href="mailto:contact@mpleafsalon.com"
+                >contact@mpleafsalon.com</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Hours</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-regular fa-clock"></i>
+              <span>Mon - Sun: 10:00 AM - 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="mailto:contact@mpleafsalon.com"
+            ><i class="fa-regular fa-envelope"></i
+          ></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
+        <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/user.js"></script>
+    <script src="../js/booking.js"></script>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../js/nav-mobile.js"></script>
+  </body>
+</html>

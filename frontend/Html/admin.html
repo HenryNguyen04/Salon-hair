@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý lịch hẹn | Maple Leaf Salon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/img/icon.png" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body class="cr-body">
+    <header>
+      <div class="container">
+        <a href="/index.html">
+          <img src="/img/logo.png" width="55" />
+        </a>
+        <nav>
+          <ul class="menu">
+            <li class="transition"><a href="/index.html">Trang chủ</a></li>
+            <li class="transition">
+              <a href="./service.html">Dịch Vụ</a>
+            </li>
+            <li class="transition">
+              <a href="./career.html">Tuyển Dụng</a>
+            </li>
+            <li class="transition">
+              <a href="./collection.html">Bộ sưu tập</a>
+            </li>
+            <li class="transition booking_menu">
+              <a href="./booking.html">Đặt lịch</a>
+            </li>
+            <li class="transition login.menu">
+              <a href="./login.html">Đăng nhập</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="cr-main">
+      <div class="adm-wrap">
+        <p class="ac-empty" id="adm-guard">Đang kiểm tra quyền truy cập...</p>
+
+        <div id="adm-content" hidden>
+          <section class="adm-head">
+            <div>
+              <p class="ac-sub">QUẢN TRỊ</p>
+              <h1>Quản lý lịch hẹn</h1>
+            </div>
+            <button type="button" class="ac-btn ac-btn-ghost" id="btnRefresh">
+              Làm mới
+            </button>
+          </section>
+
+          <section class="adm-stats" aria-label="Thống kê">
+            <div class="ac-stat">
+              <strong id="st-pending">0</strong><span>Chờ xác nhận</span>
+            </div>
+            <div class="ac-stat">
+              <strong id="st-confirmed">0</strong><span>Đã xác nhận</span>
+            </div>
+            <div class="ac-stat">
+              <strong id="st-today">0</strong><span>Lịch hôm nay</span>
+            </div>
+            <div class="ac-stat">
+              <strong id="st-total">0</strong><span>Tổng lịch hẹn</span>
+            </div>
+          </section>
+
+          <section class="adm-toolbar">
+            <div
+              class="adm-chips"
+              id="statusChips"
+              role="group"
+              aria-label="Lọc theo trạng thái"
+            >
+              <button type="button" class="adm-chip" data-status="all">
+                Tất cả <em id="cnt-all">0</em>
+              </button>
+              <button
+                type="button"
+                class="adm-chip active"
+                data-status="pending"
+              >
+                Chờ xác nhận <em id="cnt-pending">0</em>
+              </button>
+              <button type="button" class="adm-chip" data-status="confirmed">
+                Đã xác nhận <em id="cnt-confirmed">0</em>
+              </button>
+              <button type="button" class="adm-chip" data-status="completed">
+                Đã hoàn thành <em id="cnt-completed">0</em>
+              </button>
+              <button type="button" class="adm-chip" data-status="cancelled">
+                Đã hủy <em id="cnt-cancelled">0</em>
+              </button>
+            </div>
+            <div class="adm-filters">
+              <input
+                type="search"
+                id="fSearch"
+                class="adm-input"
+                placeholder="Tìm tên, số điện thoại, dịch vụ..."
+              />
+              <input
+                type="date"
+                id="fDate"
+                class="adm-input"
+                aria-label="Lọc theo ngày"
+              />
+              <button
+                type="button"
+                class="ac-btn ac-btn-ghost ac-btn-sm"
+                id="btnToday"
+              >
+                Hôm nay
+              </button>
+              <button
+                type="button"
+                class="ac-btn ac-btn-ghost ac-btn-sm"
+                id="btnClearDate"
+              >
+                Bỏ lọc ngày
+              </button>
+            </div>
+          </section>
+
+          <div id="list" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+    <div class="ac-toast" id="ac-toast" role="status"></div>
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
+        <h2 class="footer-brand">Maple Leaf</h2>
+        <span class="footer-sub">— Salon —</span>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Trang Chủ</a></li>
+            <li><a href="/Html/service.html">Dịch Vụ</a></li>
+            <li><a href="/Html/career.html">Tuyển Dụng</a></li>
+            <li><a href="/Html/collection.html">Bộ Sưu Tập</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span
+                >VIETNAM NATIONAL UNIVERSITY OF AGRICULTURE<br />Giảng Đường
+                Nguyễn Đăng</span
+              >
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+13103743914">+84 123 456 789</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <a href="mailto:contact@mpleafsalon.com"
+                >contact@mpleafsalon.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Hours</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-regular fa-clock"></i>
+              <span>Mon - Sun: 10:00 AM - 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="mailto:contact@mpleafsalon.com"
+            ><i class="fa-regular fa-envelope"></i
+          ></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
+        <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/nav-mobile.js"></script>
+  </body>
+</html>
