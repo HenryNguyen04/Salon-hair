@@ -67,8 +67,6 @@
     "Hồ sơ ứng tuyển",
     "/Html/admin-applications.html",
   );
-  
-
 
   const out = item("fa-solid fa-arrow-right-from-bracket", "Đăng xuất");
   out.li.classList.add("user-logout");
