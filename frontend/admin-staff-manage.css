@@ -1,0 +1,260 @@
+.sm-section {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  color: #d9d2c7;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-size: 14px;
+}
+.sm-section[hidden],
+.sm-empty[hidden] {
+  display: none;
+}
+.sm-section h2 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 28px;
+  color: #f2e6d0;
+  text-align: left;
+}
+.sm-sub,
+.sm-count,
+.sm-hint {
+  color: #a39a8d;
+  margin: 0;
+}
+.sm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.sm-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sm-filters input,
+.sm-filters select,
+.sm-field select,
+.sm-dialog input {
+  height: 40px;
+  padding: 0 12px;
+  background: #1b1917;
+  color: #fff;
+  border: 1px solid #3b3631;
+  border-radius: 2px;
+  font: inherit;
+  outline: none;
+  color-scheme: dark;
+}
+.sm-filters input:focus,
+.sm-field select:focus {
+  border-color: #c9a96e;
+}
+
+.sm-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #3b3631;
+  background: #211e1c;
+}
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sm-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a39a8d;
+  background: #1d1a18;
+}
+.sm-table td {
+  padding: 14px 16px;
+  border-top: 1px solid #3b3631;
+  vertical-align: middle;
+}
+.sm-table .num {
+  text-align: right;
+}
+.sm-table .act {
+  width: 1%;
+}
+.sm-table td small {
+  color: #a39a8d;
+}
+
+.sm-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+.sm-badge.working {
+  background: #2b3a2c;
+  color: #9ad29a;
+}
+.sm-badge.leave {
+  background: #3a342c;
+  color: #e4cf9f;
+}
+.sm-badge.paused {
+  background: #3a2422;
+  color: #ff8a80;
+}
+
+.sm-mini {
+  display: flex;
+  gap: 3px;
+}
+.sm-mini span {
+  width: 14px;
+  height: 14px;
+  background: #2a2623;
+  border-radius: 2px;
+}
+.sm-mini span.on {
+  background: #c9a96e;
+}
+
+.sm-btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #3b3631;
+  border-radius: 2px;
+  background: transparent;
+  color: #d9d2c7;
+  font: inherit;
+  cursor: pointer;
+}
+.sm-btn:hover {
+  border-color: #c9a96e;
+  color: #c9a96e;
+}
+.sm-btn-gold {
+  background: #c9a96e;
+  color: #171512;
+  border-color: #c9a96e;
+}
+.sm-btn-gold:hover {
+  background: #dfc38d;
+  color: #171512;
+}
+
+.sm-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #8f867b;
+}
+.sm-error {
+  min-height: 20px;
+  color: #ff8a80;
+  font-size: 13px;
+}
+
+/* hộp thoại lịch */
+.sm-dialog {
+  width: min(620px, 94vw);
+  padding: 26px;
+  background: #211e1c;
+  color: #d9d2c7;
+  border: 1px solid #3b3631;
+  border-radius: 2px;
+}
+.sm-dialog::backdrop {
+  background: rgba(10, 9, 8, 0.8);
+}
+.sm-dialog h3 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: #f2e6d0;
+}
+.sm-ctx {
+  margin: 0 0 16px;
+  color: #a39a8d;
+}
+.sm-field {
+  margin-bottom: 16px;
+}
+.sm-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+.sm-field select {
+  width: 100%;
+}
+
+.sm-grid-wrap {
+  overflow-x: auto;
+}
+.sm-grid {
+  display: grid;
+  grid-template-columns: 56px repeat(7, 1fr);
+  gap: 4px;
+  min-width: 520px;
+}
+.sm-grid .head {
+  font-size: 12px;
+  text-align: center;
+  color: #a39a8d;
+  padding: 4px 0;
+}
+.sm-grid .time {
+  font-size: 11px;
+  color: #8f867b;
+  display: flex;
+  align-items: center;
+}
+.sm-grid button {
+  height: 22px;
+  border: 1px solid #3b3631;
+  background: #1b1917;
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0;
+}
+.sm-grid button.on {
+  background: #c9a96e;
+  border-color: #c9a96e;
+}
+.sm-grid button:focus-visible {
+  outline: 2px solid #c9a96e;
+  outline-offset: 1px;
+}
+
+.sm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.sm-times div {
+  white-space: nowrap;
+  line-height: 1.6;
+}
+.sm-appt.is-cancelled {
+  text-decoration: line-through;
+  color: #8f867b;
+}
+.is-admin .service-card .svc-tools {
+  top: 8px;
+  right: 8px;
+  gap: 6px;
+}
+.is-admin .service-card .svc-tools .sv-btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}

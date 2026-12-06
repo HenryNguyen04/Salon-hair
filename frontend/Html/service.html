@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maple Leaf Salon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/img/icon.png" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <a href="/index.html">
+          <img src="/img/logo.png" width="55" />
+        </a>
+        <nav>
+          <ul class="menu">
+            <li class="transition"><a href="/index.html">Trang chủ</a></li>
+            <li class="transition">
+              <a href="./service.html">Dịch Vụ</a>
+            </li>
+            <li class="transition">
+              <a href="./career.html">Tuyển Dụng</a>
+            </li>
+            <li class="transition">
+              <a href="./collection.html">Bộ sưu tập</a>
+            </li>
+            <li class="transition booking_menu">
+              <a href="./booking.html">Đặt lịch</a>
+            </li>
+            <li class="transition login.menu">
+              <a href="./login.html">Đăng nhập</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="container-service-intro">
+      <h2 class="title-service-intro">Services</h2>
+      <p class="text-service-intro">
+        Dịch vụ thượng lưu, kiến tạo phong cách tinh tế với diện mạo hiện đại và
+        đẳng cấp vượt thời gian.
+      </p>
+    </div>
+    <section class="services-wrapper">
+      <div class="services-grid" id="serviceGrid">
+    </section>
+    <!-- Chỉ dùng khi admin đăng nhập: JS (service.js) tự nạp admin-service.css và mở các hộp thoại này -->
+    <!-- Hộp thoại: thêm / sửa nhóm dịch vụ -->
+    <dialog class="sv-dialog" id="dlgGroup" aria-labelledby="dlgGroupTitle">
+      <form class="sv-form" id="formGroup" novalidate>
+        <h2 id="dlgGroupTitle">Thêm nhóm dịch vụ</h2>
+        <input type="hidden" id="gId" />
+        <div class="sv-field">
+          <label for="gName">Tên nhóm *</label>
+          <input
+            id="gName"
+            type="text"
+            placeholder="Dịch vụ nhuộm màu"
+            required
+          />
+        </div>
+        <div class="sv-row">
+          <div class="sv-field">
+            <label for="gSlug">Mã nhóm (slug) *</label>
+            <input id="gSlug" type="text" placeholder="hair-color" required />
+            <small class="sv-hint"
+              >Dùng trong liên kết đặt lịch: booking.html?service=...</small
+            >
+          </div>
+          <div class="sv-field">
+            <label for="gOrder">Thứ tự hiển thị</label>
+            <input id="gOrder" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="sv-field">
+          <label for="gDesc">Mô tả ngắn</label>
+          <textarea
+            id="gDesc"
+            rows="3"
+            placeholder="Một hai câu giới thiệu nhóm dịch vụ"
+          ></textarea>
+        </div>
+        <div class="sv-field">
+          <label for="gImage">Ảnh đại diện</label>
+          <div class="sv-upload">
+            <img class="sv-thumb" id="gPreview" src="" alt="" hidden />
+            <input id="gImage" type="file" accept="image/*" />
+          </div>
+        </div>
+        <label class="sv-switch">
+          <input type="checkbox" id="gActive" checked />
+          <span class="sv-track"></span>
+          <span>Hiển thị trên trang Dịch Vụ</span>
+        </label>
+        <p class="sv-error" id="gError" role="alert"></p>
+        <div class="sv-dialog-actions">
+          <button
+            type="button"
+            class="sv-btn sv-btn-ghost"
+            data-action="close-dialog"
+          >
+            Hủy
+          </button>
+          <button type="submit" class="sv-btn sv-btn-gold">Lưu nhóm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Hộp thoại: thêm / sửa dịch vụ và giá -->
+    <dialog class="sv-dialog" id="dlgItem" aria-labelledby="dlgItemTitle">
+      <form class="sv-form" id="formItem" novalidate>
+        <h2 id="dlgItemTitle">Thêm dịch vụ</h2>
+        <input type="hidden" id="iId" />
+        <input type="hidden" id="iGroupId" />
+        <p class="sv-ctx">Nhóm: <strong id="iGroupName"></strong></p>
+        <div class="sv-field">
+          <label for="iName">Tên dịch vụ *</label>
+          <input id="iName" type="text" placeholder="Dặm chân tóc" required />
+        </div>
+        <div class="sv-field">
+          <span class="sv-label">Kiểu giá *</span>
+          <div class="sv-seg" role="radiogroup" aria-label="Kiểu giá">
+            <label
+              ><input type="radio" name="priceType" value="from" checked /><span
+                >Từ (giá tối thiểu)</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="priceType" value="fixed" /><span
+                >Giá cố định</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="priceType" value="free" /><span
+                >Miễn phí</span
+              ></label
+            >
+          </div>
+        </div>
+        <div class="sv-field" id="iPriceField">
+          <label for="iPrice">Giá (VNĐ) *</label>
+          <input
+            id="iPrice"
+            type="number"
+            min="0"
+            step="1000"
+            placeholder="600000"
+          />
+        </div>
+        <p class="sv-preview">
+          Hiển thị:
+          <span class="sv-price" id="iPreview"><small>từ</small> 600.000đ</span>
+        </p>
+        <p class="sv-error" id="iError" role="alert"></p>
+        <div class="sv-dialog-actions">
+          <button
+            type="button"
+            class="sv-btn sv-btn-ghost"
+            data-action="close-dialog"
+          >
+            Hủy
+          </button>
+          <button type="submit" class="sv-btn sv-btn-gold">Lưu dịch vụ</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="sv-toast" id="sv-toast" role="status" aria-live="polite"></div>
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
+        <h2 class="footer-brand">Maple Leaf</h2>
+        <span class="footer-sub">— Salon —</span>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Trang Chủ</a></li>
+            <li><a href="/Html/service.html">Dịch Vụ</a></li>
+            <li><a href="/Html/career.html">Tuyển Dụng</a></li>
+            <li><a href="/Html/collection.html">Bộ Sưu Tập</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span
+                >VIETNAM NATIONAL UNIVERSITY OF AGRICULTURE<br />Giảng Đường
+                Nguyễn Đăng</span
+              >
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+13103743914">+84 123 456 789</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <a href="mailto:contact@mpleafsalon.com"
+                >contact@mpleafsalon.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Hours</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-regular fa-clock"></i>
+              <span>Mon - Sun: 10:00 AM - 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="mailto:contact@mpleafsalon.com"
+            ><i class="fa-regular fa-envelope"></i
+          ></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
+        <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/nav-mobile.js"></script>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../js/service.js"></script>
+  </body>
+</html>

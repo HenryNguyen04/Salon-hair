@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang cá nhân | Maple Leaf Salon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/img/icon.png" />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body class="cr-body">
+    <header>
+      <div class="container">
+        <a href="/index.html">
+          <img src="/img/logo.png" width="55" />
+        </a>
+        <nav>
+          <ul class="menu">
+            <li class="transition"><a href="/index.html">Trang chủ</a></li>
+            <li class="transition">
+              <a href="./service.html">Dịch Vụ</a>
+            </li>
+            <li class="transition">
+              <a href="./career.html">Tuyển Dụng</a>
+            </li>
+            <li class="transition">
+              <a href="./collection.html">Bộ sưu tập</a>
+            </li>
+            <li class="transition booking_menu">
+              <a href="./booking.html">Đặt lịch</a>
+            </li>
+            <li class="transition login.menu">
+              <a href="./login.html">Đăng nhập</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="cr-main">
+      <div class="ac-wrap">
+        <section class="ac-hero">
+          <div class="ac-avatar" id="pf-avatar" aria-hidden="true">M</div>
+          <div class="ac-hero-text">
+            <p class="ac-sub">TRANG CÁ NHÂN</p>
+            <h1 id="pf-title">Đang tải...</h1>
+            <span class="pf-role" id="pf-role" hidden></span>
+          </div>
+          <button type="button" class="ac-btn ac-btn-ghost" id="pf-logout">
+            Đăng xuất
+          </button>
+        </section>
+
+        <section class="pf-info" aria-label="Thông tin tài khoản">
+          <div class="pf-card">
+            <span>Email</span><strong id="pf-email-v">—</strong>
+          </div>
+          <div class="pf-card">
+            <span>Số điện thoại</span><strong id="pf-phone-v">—</strong>
+          </div>
+          <div class="pf-card">
+            <span>Loại tài khoản</span><strong id="pf-role-v">—</strong>
+          </div>
+        </section>
+
+        <div class="ac-tabs" role="tablist">
+          <button
+            type="button"
+            class="ac-tab active"
+            role="tab"
+            data-tab="bookings"
+            aria-selected="true"
+          >
+            Lịch hẹn của tôi
+          </button>
+          <button
+            type="button"
+            class="ac-tab"
+            role="tab"
+            data-tab="info"
+            aria-selected="false"
+          >
+            Thông tin cá nhân
+          </button>
+          <button
+            type="button"
+            class="ac-tab"
+            role="tab"
+            data-tab="security"
+            aria-selected="false"
+          >
+            Đổi mật khẩu
+          </button>
+        </div>
+
+        <section class="ac-panel active" id="tab-bookings" role="tabpanel">
+          <div class="ac-panel-head">
+            <h2>Lịch hẹn của tôi</h2>
+            <a href="./booking.html" class="ac-btn ac-btn-gold"
+              >+ Đặt lịch mới</a
+            >
+          </div>
+          <div id="bookingList" aria-live="polite">
+            <p class="bk-empty">Đang tải lịch hẹn...</p>
+          </div>
+        </section>
+
+        <section class="ac-panel" id="tab-info" role="tabpanel">
+          <div class="ac-panel-head">
+            <h2>Thông tin cá nhân</h2>
+          </div>
+          <form id="infoForm" class="cr-form" novalidate>
+            <div class="cr-field">
+              <label for="fName">Họ và tên *</label>
+              <input
+                type="text"
+                id="fName"
+                maxlength="100"
+                autocomplete="name"
+              />
+            </div>
+            <div class="cr-row">
+              <div class="cr-field">
+                <label for="fPhone">Số điện thoại</label>
+                <input
+                  type="tel"
+                  id="fPhone"
+                  placeholder="0123 456 789"
+                  autocomplete="tel"
+                  inputmode="tel"
+                />
+              </div>
+              <div class="cr-field">
+                <label for="fEmail">Email (không thể thay đổi)</label>
+                <input type="email" id="fEmail" disabled />
+              </div>
+            </div>
+            <p class="cr-error" id="infoMsg" role="alert"></p>
+            <button type="submit" class="cr-submit">Lưu thay đổi</button>
+          </form>
+        </section>
+
+        <section class="ac-panel" id="tab-security" role="tabpanel">
+          <div class="ac-panel-head"><h2>Đổi mật khẩu</h2></div>
+          <form id="passForm" class="cr-form" novalidate>
+            <div class="cr-field">
+              <label for="fOld">Mật khẩu hiện tại</label>
+              <input
+                type="password"
+                id="fOld"
+                autocomplete="current-password"
+              />
+            </div>
+            <div class="cr-row">
+              <div class="cr-field">
+                <label for="fNew">Mật khẩu mới</label>
+                <input
+                  type="password"
+                  id="fNew"
+                  placeholder="Tối thiểu 6 ký tự"
+                  autocomplete="new-password"
+                />
+              </div>
+              <div class="cr-field">
+                <label for="fNew2">Nhập lại mật khẩu mới</label>
+                <input type="password" id="fNew2" autocomplete="new-password" />
+              </div>
+            </div>
+            <p class="cr-error" id="passMsg" role="alert"></p>
+            <button type="submit" class="cr-submit">Cập nhật mật khẩu</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <div class="ac-toast" id="ac-toast" role="status"></div>
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
+        <h2 class="footer-brand">Maple Leaf</h2>
+        <span class="footer-sub">— Salon —</span>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Trang Chủ</a></li>
+            <li><a href="/Html/service.html">Dịch Vụ</a></li>
+            <li><a href="/Html/career.html">Tuyển Dụng</a></li>
+            <li><a href="/Html/collection.html">Bộ Sưu Tập</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span
+                >VIETNAM NATIONAL UNIVERSITY OF AGRICULTURE<br />Giảng Đường
+                Nguyễn Đăng</span
+              >
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+13103743914">+84 123 456 789</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <a href="mailto:contact@mpleafsalon.com"
+                >contact@mpleafsalon.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Hours</h3>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-regular fa-clock"></i>
+              <span>Mon - Sun: 10:00 AM - 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="mailto:contact@mpleafsalon.com"
+            ><i class="fa-regular fa-envelope"></i
+          ></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
+        <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../js/profile.js"></script>
+    <script src="../js/nav-mobile.js"></script>
+  </body>
+</html>
