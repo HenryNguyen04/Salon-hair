@@ -152,6 +152,25 @@ if (!hasColumn("bookings", "service_name")) {
   db.exec("PRAGMA foreign_keys = ON");
 }
 
+// Đặt lịch theo dịch vụ con + chọn nhân viên.
+// service_item_id: id dịch vụ con khách chọn (service_id vẫn là nhóm, service_name là tên dịch vụ con lúc đặt).
+if (!hasColumn("bookings", "service_item_id")) {
+  db.exec("ALTER TABLE bookings ADD COLUMN service_item_id INTEGER REFERENCES service_items(id) ON DELETE SET NULL");
+}
+if (!hasColumn("bookings", "staff_id")) {
+  db.exec("ALTER TABLE bookings ADD COLUMN staff_id INTEGER REFERENCES staff(id) ON DELETE SET NULL");
+}
+db.exec("CREATE INDEX IF NOT EXISTS idx_bookings_staff ON bookings (staff_id, booking_date)");
+// Nhân viên được tạo từ hồ sơ ứng tuyển (admin bấm "Nhận")
+if (!hasColumn("staff", "application_id")) {
+  db.exec("ALTER TABLE staff ADD COLUMN application_id INTEGER REFERENCES applications(id) ON DELETE SET NULL");
+}
+db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_staff_application ON staff (application_id)");
+// Hồ sơ đã nhận trước khi có tính năng này -> thêm vào danh sách nhân sự
+db.exec(`INSERT INTO staff (name, role, application_id)
+         SELECT a.name, a.position, a.id FROM applications a
+         WHERE a.status = 'accepted' AND NOT EXISTS (SELECT 1 FROM staff s WHERE s.application_id = a.id)`);
+
 // ---- Dữ liệu mẫu: 6 nhóm dịch vụ. Giá chỉ là giá mẫu, admin sửa lại trên trang Dịch vụ ----
 // item: [tên, priceType, price]
 const services = [

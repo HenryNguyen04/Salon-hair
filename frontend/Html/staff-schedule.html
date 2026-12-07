@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch làm việc của tôi | Maple Leaf Salon</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="/img/icon.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../staff-schedule.css" />
+  </head>
+  <body class="ss-body">
+    <header>
+      <div class="container">
+        <a href="/index.html"
+          ><img src="/img/logo.png" width="55" alt="Maple Leaf"
+        /></a>
+        <nav>
+          <ul class="menu">
+            <li class="transition"><a href="/index.html">Trang chủ</a></li>
+            <li class="transition"><a href="./service.html">Dịch Vụ</a></li>
+            <li class="transition"><a href="./career.html">Tuyển Dụng</a></li>
+            <li class="transition">
+              <a href="./collection.html">Bộ sưu tập</a>
+            </li>
+            <li class="transition booking_menu">
+              <a href="./booking.html">Đặt lịch</a>
+            </li>
+            <li class="transition login-menu">
+              <a href="./login.html">Đăng nhập</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="ss-page">
+      <div class="ss-wrap">
+        <p class="ss-guard" id="ss-guard">Đang kiểm tra quyền truy cập...</p>
+
+        <div id="ss-content" hidden>
+          <p class="ss-eyebrow">Nhân viên</p>
+          <h1>Lịch làm việc của tôi</h1>
+          <p class="ss-sub" id="ssName"></p>
+
+          <div class="ss-stats">
+            <div class="ss-stat">
+              <strong id="ssWeek">0</strong><span>Giờ làm / tuần</span>
+            </div>
+            <div class="ss-stat">
+              <strong id="ssDays">0</strong><span>Ngày làm việc</span>
+            </div>
+            <div class="ss-stat">
+              <strong id="ssAppts">0</strong><span>Lịch hẹn sắp tới</span>
+            </div>
+          </div>
+
+          <section class="ss-panel">
+            <h2>Ca làm trong tuần</h2>
+            <div class="ss-table-wrap">
+              <table class="ss-table">
+                <thead>
+                  <tr>
+                    <th>Ngày</th>
+                    <th>Ca làm</th>
+                    <th class="num">Số giờ</th>
+                  </tr>
+                </thead>
+                <tbody id="ssShifts"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ss-panel">
+            <h2>Lịch hẹn được phân công</h2>
+            <div id="ssAppList"></div>
+          </section>
+
+          <p class="ss-error" id="ssError" role="alert"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-logo">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
+        <h2 class="footer-brand">Maple Leaf</h2>
+        <span class="footer-sub">— Salon —</span>
+      </div>
+      <div class="footer-bottom">
+        <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
+        <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../js/nav-mobile.js"></script>
+    <script src="../js/auth-ui.js"></script>
+    <script src="../js/staff-schedule.js"></script>
+  </body>
+</html>

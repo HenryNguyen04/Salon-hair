@@ -94,6 +94,9 @@
       });
       all = all.map((x) => (x.id === app.id ? { ...x, status: next } : x));
       render();
+      if (next === "accepted" || app.status === "accepted") {
+        document.dispatchEvent(new CustomEvent("staff:changed"));
+      }
       toast(MESSAGES[next] || "Đã cập nhật trạng thái.");
     } catch (err) {
       toast(err.message);

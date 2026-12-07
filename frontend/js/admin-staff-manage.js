@@ -194,6 +194,18 @@
   $("smSearch").addEventListener("input", render);
   $("smStatus").addEventListener("change", render);
 
+  // Danh sách hồ sơ phía trên vừa nhận / bỏ nhận một người -> tải lại nhân sự
+  document.addEventListener("staff:changed", async () => {
+    if (section.hidden) return;
+    try {
+      const data = await api(API.list);
+      staff = data.staff || [];
+      render();
+    } catch (err) {
+      $("smError").textContent = err.message;
+    }
+  });
+
   // ---------- Khởi động ----------
   (async () => {
     try {

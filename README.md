@@ -40,14 +40,16 @@ Admin mặc định (tạo ở lần chạy đầu): `admin@mpleafsalon.com` / `
 | GET              | /api/me                                    | đăng nhập                   | User hiện tại                                   |
 | GET              | /api/services                              | –                           | 6 dịch vụ                                       |
 | GET              | /api/bookings/availability?date=YYYY-MM-DD | –                           | Khung giờ còn trống                             |
-| POST             | /api/bookings                              | – (login thì gắn tài khoản) | `{name,phone,email?,serviceId,date,time,note?}` |
+| POST             | /api/bookings                              | – (login thì gắn tài khoản) | `{name,phone,email?,serviceId,date,time,note?,staffId?}` — `serviceId` là id **dịch vụ con** |
 | GET              | /api/bookings/me                           | đăng nhập                   | Lịch của tôi                                    |
 | PATCH            | /api/bookings/:id/cancel                   | đăng nhập                   | Khách huỷ lịch                                  |
 | GET              | /api/bookings?status=&date=                | admin                       | Tất cả lịch hẹn                                 |
 | PATCH            | /api/bookings/:id/status                   | admin                       | pending/confirmed/completed/cancelled           |
 | POST             | /api/applications                          | –                           | Hồ sơ tuyển dụng (career.html)                  |
-| GET/PATCH/DELETE | /api/applications[/:id[/status]]           | admin                       | Quản lý hồ sơ                                   |
+| GET/PATCH/DELETE | /api/applications[/:id[/status]]           | admin                       | Quản lý hồ sơ. Đổi sang `accepted` tự thêm vào bảng staff |
 | GET/POST/DELETE  | /api/staff[/:id]                           | admin                       | Nhân viên (tối đa 10)                           |
+| GET              | /api/staff/available?date=YYYY-MM-DD       | –                           | `{ staff: [{id,name,role}] }` đang làm + có ca ngày đó |
+| GET              | /api/staff/:id/busy?date=YYYY-MM-DD        | –                           | `{ busy: ["12:00"] }` giờ đã có lịch + giờ ngoài ca |
 | GET              | /api/services/catalog                      | –                           | `{ groups }` nhóm dịch vụ đang hiển thị + dịch vụ con |
 | GET              | /api/admin/services                        | admin                       | `{ groups }` gồm cả nhóm ẩn                     |
 | POST / PUT       | /api/admin/services/groups[/:id]           | admin                       | multipart: name, slug, description, sortOrder, isActive, image (≤3 MB, JPG/PNG/WebP) |

@@ -15,13 +15,9 @@ const {
 } = require("../middleware/validate");
 const { HttpError } = require("../middleware/errorHandler");
 
-// Giờ mở cửa theo footer FE: 10:00 - 18:00, mỗi lịch 30 phút (slot cuối 17:30)
-const SLOTS = [];
-for (let m = 10 * 60; m < 18 * 60; m += 30) {
-  SLOTS.push(
-    `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`,
-  );
-}
+const { SLOTS, nowVN, isValidDate } = require("../lib/time");
+const { shiftsOn, inShift } = require("../lib/staff");
+
 const STATUSES = ["pending", "confirmed", "completed", "cancelled"];
 // Luồng trạng thái hợp lệ (khớp các nút trên admin.html).
 // completed và cancelled là trạng thái cuối: không mở lại được, tránh vượt số chỗ của khung giờ.
@@ -38,30 +34,6 @@ const STATUS_VI = {
   cancelled: "Đã huỷ",
 };
 
-// "Bây giờ" theo giờ Việt Nam, không phụ thuộc múi giờ server
-function nowVN() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
-  return {
-    date: `${p.year}-${p.month}-${p.day}`,
-    time: `${p.hour}:${p.minute}`,
-  };
-}
-
-function isValidDate(s) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-}
-
 function countsByTime(date) {
   const rows = db
     .prepare(
@@ -75,8 +47,13 @@ function countsByTime(date) {
 const SELECT_BOOKING = `
   SELECT b.id, b.name, b.phone, b.email, b.booking_date AS date, b.booking_time AS time,
          b.note, b.status, b.created_at AS createdAt,
-         b.service_id AS serviceId, COALESCE(s.name, b.service_name) AS serviceName, s.slug AS serviceSlug
-  FROM bookings b LEFT JOIN services s ON s.id = b.service_id`;
+         b.service_item_id AS serviceId, COALESCE(i.name, b.service_name, s.name) AS serviceName,
+         b.service_id AS groupId, s.name AS groupName, s.slug AS serviceSlug,
+         b.staff_id AS staffId, st.name AS staffName
+  FROM bookings b
+  LEFT JOIN service_items i ON i.id = b.service_item_id
+  LEFT JOIN services s ON s.id = b.service_id
+  LEFT JOIN staff st ON st.id = b.staff_id`;
 
 // GET /api/bookings/availability?date=YYYY-MM-DD
 router.get("/availability", (req, res, next) => {
@@ -95,7 +72,7 @@ router.get("/availability", (req, res, next) => {
   res.json({ date, slots });
 });
 
-// POST /api/bookings  { name, phone, email?, serviceId, date, time, note? }
+// POST /api/bookings  { name, phone, email?, serviceId (id dịch vụ con), date, time, note?, staffId? }
 // Khách chưa đăng nhập vẫn đặt được; đã đăng nhập thì gắn lịch vào tài khoản.
 router.post("/", optionalAuth, (req, res, next) => {
   try {
@@ -120,12 +97,34 @@ router.post("/", optionalAuth, (req, res, next) => {
     const now = nowVN();
     if (date < now.date || (date === now.date && time <= now.time))
       throw bad("Không thể đặt lịch trong quá khứ.");
-    const service = db
-      .prepare("SELECT name FROM services WHERE id = ? AND is_active = 1")
+    // serviceId là id DỊCH VỤ CON; nhóm của nó phải đang hiển thị
+    const item = db
+      .prepare(
+        `SELECT i.id, i.name, i.group_id FROM service_items i
+         JOIN services g ON g.id = i.group_id
+         WHERE i.id = ? AND g.is_active = 1`,
+      )
       .get(serviceId);
-    if (!service) throw bad("Dịch vụ không tồn tại.");
+    if (!item) throw bad("Dịch vụ không tồn tại.");
 
-    // Transaction để 2 người đặt cùng lúc không vượt quá số chỗ
+    // staffId tuỳ chọn: null/"" = để salon sắp xếp
+    const rawStaff = req.body.staffId;
+    const staffId =
+      rawStaff === undefined || rawStaff === null || rawStaff === ""
+        ? null
+        : Number(rawStaff);
+    if (staffId !== null) {
+      if (!Number.isInteger(staffId)) throw bad("Nhân viên không hợp lệ.");
+      const st = db
+        .prepare("SELECT status FROM staff WHERE id = ?")
+        .get(staffId);
+      if (!st || st.status !== "working")
+        throw bad("Nhân viên này hiện không nhận lịch.");
+      if (!inShift(shiftsOn(staffId, date), time))
+        throw bad("Nhân viên không làm việc vào giờ này, vui lòng chọn giờ khác.");
+    }
+
+    // Transaction để 2 người đặt cùng lúc không vượt quá số chỗ / không trùng lịch nhân viên
     const create = db.transaction(() => {
       const { n } = db
         .prepare(
@@ -138,15 +137,31 @@ router.post("/", optionalAuth, (req, res, next) => {
           409,
           "Khung giờ này đã kín, vui lòng chọn giờ khác.",
         );
+      if (
+        staffId !== null &&
+        db
+          .prepare(
+            `SELECT 1 FROM bookings WHERE staff_id = ? AND booking_date = ?
+             AND booking_time = ? AND status != 'cancelled'`,
+          )
+          .get(staffId, date, time)
+      )
+        throw new HttpError(
+          409,
+          "Nhân viên này đã có lịch vào giờ đó, vui lòng chọn giờ hoặc nhân viên khác.",
+        );
       return db
         .prepare(
-          `INSERT INTO bookings (user_id, service_id, service_name, name, phone, email, booking_date, booking_time, note)
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO bookings (user_id, service_id, service_item_id, service_name, staff_id,
+                                 name, phone, email, booking_date, booking_time, note)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .run(
           req.user ? req.user.id : null,
-          serviceId,
-          service.name,
+          item.group_id,
+          item.id,
+          item.name,
+          staffId,
           name,
           phone,
           email || null,

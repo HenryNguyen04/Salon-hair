@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const db = require("../config/db");
+const env = require("../config/env");
 const { requireAdmin } = require("../middleware/auth");
 const { PHONE_RE, EMAIL_RE, str, bad, cleanPhone } = require("../middleware/validate");
 const { HttpError } = require("../middleware/errorHandler");
@@ -55,9 +56,33 @@ router.get("/", requireAdmin, (req, res) => {
 router.patch("/:id/status", requireAdmin, (req, res, next) => {
   const status = str(req.body.status);
   if (!STATUSES.includes(status)) return next(bad(`Trạng thái phải là: ${STATUSES.join(", ")}.`));
-  const info = db.prepare("UPDATE applications SET status = ? WHERE id = ?").run(status, req.params.id);
-  if (!info.changes) return next(new HttpError(404, "Không tìm thấy hồ sơ."));
-  res.json({ message: "Đã cập nhật trạng thái." });
+  let staff = null;
+  try {
+    db.transaction(() => {
+      const app = db.prepare("SELECT * FROM applications WHERE id = ?").get(req.params.id);
+      if (!app) throw new HttpError(404, "Không tìm thấy hồ sơ.");
+      db.prepare("UPDATE applications SET status = ? WHERE id = ?").run(status, app.id);
+
+      const linked = db.prepare("SELECT id FROM staff WHERE application_id = ?").get(app.id);
+      if (status === "accepted" && !linked) {
+        // Nhận hồ sơ -> thêm vào danh sách nhân sự (trạng thái working, chưa có lịch làm)
+        const { n } = db.prepare("SELECT COUNT(*) AS n FROM staff").get();
+        if (n >= env.maxStaff)
+          throw new HttpError(409, `Đã đủ ${env.maxStaff} nhân viên, không thể nhận thêm.`);
+        const info = db
+          .prepare("INSERT INTO staff (name, role, application_id) VALUES (?, ?, ?)")
+          .run(app.name, app.position, app.id);
+        staff = { id: Number(info.lastInsertRowid), name: app.name, role: app.position, status: "working", schedule: [] };
+      } else if (status !== "accepted" && linked) {
+        // Bỏ nhận: xoá nhân viên vừa tạo nếu chưa có lịch hẹn nào, có rồi thì giữ lại
+        const used = db.prepare("SELECT 1 FROM bookings WHERE staff_id = ? LIMIT 1").get(linked.id);
+        if (!used) db.prepare("DELETE FROM staff WHERE id = ?").run(linked.id);
+      }
+    })();
+  } catch (err) {
+    return next(err);
+  }
+  res.json({ message: "Đã cập nhật trạng thái.", ...(staff ? { staff } : {}) });
 });
 
 router.delete("/:id", requireAdmin, (req, res, next) => {

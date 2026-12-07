@@ -2,13 +2,49 @@
   const form = document.getElementById("applyForm");
   const errorBox = document.getElementById("cError");
   const submitBtn = form.querySelector("button[type=submit]");
+  const gate = document.getElementById("loginGate");
+
+  const val = (id) => document.getElementById(id).value.trim();
 
   function showMsg(msg, ok = false) {
     errorBox.classList.toggle("ok", ok);
     errorBox.textContent = msg;
   }
 
-  const val = (id) => document.getElementById(id).value.trim();
+  function authHeaders() {
+    const headers = { "Content-Type": "application/json" };
+    const token = localStorage.getItem("token");
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return headers;
+  }
+
+  // ---- Kiểm tra đăng nhập: chưa đăng nhập thì ẩn form ----
+  async function checkLogin() {
+    try {
+      const res = await fetch("/api/me", { headers: authHeaders() });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.user || data;
+    } catch {
+      return null;
+    }
+  }
+
+  checkLogin().then((user) => {
+    if (!user) {
+      if (gate) gate.hidden = false;
+      form.hidden = true;
+      return;
+    }
+    // Điền sẵn thông tin từ tài khoản, chỉ điền ô còn trống
+    const fill = (id, v) => {
+      const el = document.getElementById(id);
+      if (el && v && !el.value) el.value = v;
+    };
+    fill("fName", user.name);
+    fill("fEmail", user.email);
+    fill("fPhone", user.phone);
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -44,7 +80,6 @@
     if (!position) return showMsg("Vui lòng chọn vị trí ứng tuyển.");
     if (types.length === 0) return showMsg("Vui lòng chọn hình thức làm việc.");
 
-    // ---- Gửi lên POST /api/applications ----
     const body = {
       name: val("fName"),
       address: val("fAddress"),
@@ -62,11 +97,14 @@
     try {
       const res = await fetch("/api/applications", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(),
         body: JSON.stringify(body),
       });
       const result = await res.json().catch(() => ({}));
 
+      if (res.status === 401) {
+        return showMsg("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+      }
       if (!res.ok) {
         return showMsg(
           result.message || "Không gửi được hồ sơ, vui lòng thử lại.",

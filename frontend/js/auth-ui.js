@@ -67,13 +67,18 @@
     "Quản Lý Nhân Sự",
     "/Html/admin-applications.html",
   );
-
+  const myShifts = item(
+    "fa-regular fa-calendar",
+    "Lịch làm việc của tôi",
+    "/Html/staff-schedule.html",
+  );
   const out = item("fa-solid fa-arrow-right-from-bracket", "Đăng xuất");
   out.li.classList.add("user-logout");
   menu.append(
     head,
     profile.li,
     ...(user.role === "admin" ? [manage.li, apps.li] : []),
+    ...(user.role === "staff" ? [myShifts.li] : []),
     out.li,
   );
 
