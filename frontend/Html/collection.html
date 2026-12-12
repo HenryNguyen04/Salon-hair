@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-type="place">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maple Leaf Salon</title>
+    <meta name="page-type" content="place" />
+    <meta name="site-kind" content="other" />
+    <title>Bộ sưu tập | Maple Leaf Salon</title>
+    <meta
+      name="description"
+      content="Những kiểu tóc do đội ngũ Maple Leaf thực hiện. Xem ảnh, chọn kiểu và đặt lịch."
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -11,36 +17,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/x-icon" href="/img/icon.png" />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../career.css" />
-    <link rel="stylesheet" href="../collection.css" />
+    <link rel="stylesheet" href="../collector.css" />
   </head>
-  <body class="cr-body">
+  <body class="col-body">
     <header>
       <div class="container">
-        <a href="/index.html">
-          <img src="/img/logo.png" width="55" />
-        </a>
+        <a href="/index.html"
+          ><img src="/img/logo.png" width="55" alt="Maple Leaf"
+        /></a>
         <nav>
           <ul class="menu">
             <li class="transition"><a href="/index.html">Trang chủ</a></li>
-            <li class="transition">
-              <a href="./service.html">Dịch Vụ</a>
-            </li>
-            <li class="transition">
-              <a href="./career.html">Tuyển Dụng</a>
-            </li>
+            <li class="transition"><a href="./service.html">Dịch Vụ</a></li>
+            <li class="transition"><a href="./career.html">Tuyển Dụng</a></li>
             <li class="transition">
               <a href="./collection.html">Bộ sưu tập</a>
             </li>
             <li class="transition booking_menu">
               <a href="./booking.html">Đặt lịch</a>
             </li>
-            <li class="transition login.menu">
+            <li class="transition login-menu">
               <a href="./login.html">Đăng nhập</a>
             </li>
           </ul>
@@ -50,47 +51,73 @@
 
     <main class="col-main">
       <div class="col-wrap">
-        <h1>Bộ sưu tập</h1>
-        <p class="cr-intro">
-          Những kiểu tóc do đội ngũ Maple Leaf thực hiện. Chọn một kiểu bạn
-          thích, bấm vào ảnh để xem chi tiết và đặt lịch ngay.
-        </p>
+        <div class="col-intro">
+          <p class="col-eyebrow">Bộ sưu tập</p>
+          <h1>Những kiểu tóc chúng tôi đã làm</h1>
+          <p class="col-lead">
+            Chọn một kiểu bạn thích, xem ảnh lớn và đặt lịch với đúng dịch vụ.
+          </p>
+        </div>
+
+        <!-- Chỉ hiện khi admin đăng nhập (collection.js bật) -->
+        <div class="col-admin-bar" id="colAdminBar" hidden>
+          <p><i class="fa-solid fa-user-gear"></i> Chế độ quản trị</p>
+          <button type="button" class="col-btn-solid" id="colAdd">
+            <i class="fa-solid fa-plus"></i> Thêm mẫu
+          </button>
+        </div>
 
         <div
           class="col-filter"
-          id="filter"
+          id="colFilter"
           role="group"
           aria-label="Lọc theo dịch vụ"
         ></div>
-        <div class="col-grid" id="grid"></div>
+        <p class="col-count" id="colCount" aria-live="polite"></p>
+        <div class="col-grid" id="colGrid"></div>
+        <p class="col-empty" id="colEmpty" hidden>
+          Chưa có mẫu nào trong mục này.
+        </p>
 
         <section class="col-cta">
-          <h2>Tìm được kiểu bạn thích?</h2>
+          <h2>Thấy kiểu bạn thích?</h2>
           <p>
             Đặt lịch để stylist tư vấn kiểu tóc hợp với khuôn mặt và chất tóc
             của bạn.
           </p>
-          <a class="col-cta-btn" href="./booking.html">Đặt lịch ngay</a>
+          <a class="col-btn-solid" href="./booking.html">Đặt lịch</a>
         </section>
       </div>
     </main>
 
-    <!-- Cửa sổ xem ảnh lớn -->
-    <dialog class="col-dialog" id="lightbox" aria-labelledby="lbTitle">
-      <div class="col-lb-body">
+    <!-- Xem ảnh lớn -->
+    <dialog class="col-dialog" id="colLightbox" aria-labelledby="lbTitle">
+      <div class="col-lb">
         <div class="col-lb-media" id="lbMedia"></div>
         <div class="col-lb-info">
           <span class="col-tag" id="lbTag"></span>
           <h2 id="lbTitle"></h2>
           <p id="lbDesc"></p>
-          <a class="col-cta-btn" id="lbBook" href="./booking.html"
+          <a class="col-btn-solid" id="lbBook" href="./booking.html"
             >Đặt kiểu này</a
           >
+          <div class="col-lb-admin" id="lbAdmin" hidden>
+            <button type="button" class="col-btn-line" data-action="lb-edit">
+              <i class="fa-solid fa-pen"></i> Sửa
+            </button>
+            <button
+              type="button"
+              class="col-btn-line is-danger"
+              data-action="lb-delete"
+            >
+              <i class="fa-regular fa-trash-can"></i> Xóa
+            </button>
+          </div>
         </div>
       </div>
       <button
         type="button"
-        class="col-btn col-nav col-close"
+        class="col-nav col-close"
         id="lbClose"
         aria-label="Đóng"
       >
@@ -98,7 +125,7 @@
       </button>
       <button
         type="button"
-        class="col-btn col-nav col-prev"
+        class="col-nav col-prev"
         id="lbPrev"
         aria-label="Ảnh trước"
       >
@@ -106,7 +133,7 @@
       </button>
       <button
         type="button"
-        class="col-btn col-nav col-next"
+        class="col-nav col-next"
         id="lbNext"
         aria-label="Ảnh sau"
       >
@@ -114,13 +141,76 @@
       </button>
     </dialog>
 
+    <!-- Thêm / sửa mẫu (admin) -->
+    <dialog
+      class="col-dialog col-form-dialog"
+      id="colFormDialog"
+      aria-labelledby="fTitle"
+    >
+      <form class="col-form" id="colForm" novalidate>
+        <h2 id="fTitle">Thêm mẫu</h2>
+        <input type="hidden" id="fId" />
+
+        <div class="col-field">
+          <label for="fName">Tên kiểu tóc *</label>
+          <input
+            id="fName"
+            type="text"
+            maxlength="120"
+            placeholder="Ví dụ: Nâu hạt dẻ"
+          />
+        </div>
+        <div class="col-field">
+          <label for="fService">Dịch vụ *</label>
+          <input
+            id="fService"
+            type="text"
+            list="serviceList"
+            maxlength="60"
+            placeholder="Gõ tên dịch vụ, ví dụ: Nhuộm tóc"
+            autocomplete="off"
+          />
+          <datalist id="serviceList"></datalist>
+        </div>
+        <div class="col-field">
+          <label for="fDesc">Mô tả ngắn</label>
+          <textarea
+            id="fDesc"
+            rows="3"
+            maxlength="300"
+            placeholder="Một hai câu về kiểu tóc"
+          ></textarea>
+        </div>
+        <div class="col-field">
+          <label for="fImage">Ảnh <span id="fImageHint">*</span></label>
+          <div class="col-upload">
+            <img id="fPreview" alt="" hidden />
+            <input
+              id="fImage"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+          </div>
+        </div>
+
+        <p class="col-error" id="fError" role="alert"></p>
+        <div class="col-form-actions">
+          <button type="button" class="col-btn-line" data-action="close-form">
+            Hủy
+          </button>
+          <button type="submit" class="col-btn-solid">Lưu mẫu</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="col-toast" id="colToast" role="status" aria-live="polite"></div>
+
     <footer class="footer">
       <div class="footer-logo">
         <img src="/img/logo.png" alt="Maple Leaf" class="footer-monogram" />
         <h2 class="footer-brand">Maple Leaf</h2>
         <span class="footer-sub">— Salon —</span>
       </div>
-
       <div class="footer-columns">
         <div class="footer-col">
           <h3>Quick Links</h3>
@@ -131,41 +221,38 @@
             <li><a href="/Html/collection.html">Bộ Sưu Tập</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h3>Liên Hệ</h3>
           <ul class="footer-info">
             <li>
-              <i class="fa-solid fa-location-dot"></i>
-              <span
+              <i class="fa-solid fa-location-dot"></i
+              ><span
                 >VIETNAM NATIONAL UNIVERSITY OF AGRICULTURE<br />Giảng Đường
                 Nguyễn Đăng</span
               >
             </li>
             <li>
-              <i class="fa-solid fa-phone"></i>
-              <a href="tel:+13103743914">+84 123 456 789</a>
+              <i class="fa-solid fa-phone"></i
+              ><a href="tel:+84123456789">+84 123 456 789</a>
             </li>
             <li>
-              <i class="fa-regular fa-envelope"></i>
-              <a href="mailto:contact@mpleafsalon.com"
+              <i class="fa-regular fa-envelope"></i
+              ><a href="mailto:contact@mpleafsalon.com"
                 >contact@mpleafsalon.com</a
               >
             </li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h3>Hours</h3>
           <ul class="footer-info">
             <li>
-              <i class="fa-regular fa-clock"></i>
-              <span>Mon - Sun: 10:00 AM - 6:00 PM</span>
+              <i class="fa-regular fa-clock"></i
+              ><span>Mon - Sun: 10:00 AM - 6:00 PM</span>
             </li>
           </ul>
         </div>
       </div>
-
       <div class="footer-social">
         <h3>Stay Connected</h3>
         <div class="social-icons">
@@ -175,16 +262,14 @@
           <a href="#"><i class="fa-brands fa-instagram"></i></a>
           <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="#"><i class="fa-brands fa-google"></i></a>
         </div>
       </div>
-
       <div class="footer-bottom">
         <img src="/img/logo.png" alt="Maple Leaf" class="footer-mini-logo" />
         <p>© 2026 Maple Leaf Salon. All rights reserved.</p>
       </div>
     </footer>
-    <script src="../js/user.js"></script>
+
     <script src="../js/auth-ui.js"></script>
     <script src="../js/nav-mobile.js"></script>
     <script src="../js/collection.js"></script>
